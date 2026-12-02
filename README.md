@@ -33,7 +33,7 @@ El recorrido abarca implementaciones desde cero (en `NumPy`) y flujos aplicados 
 
 El [TP11](./TP11%20-%20PYMC) aborda un problema inverso físico completo utilizando radar de onda continua modulada en frecuencia (**FMCW**) en banda base ($f_s = 243.5\text{ kHz}$). Al emitir una señal *chirp* lineal ($f_i = m \cdot t$), el retardo de propagación hasta cada interfaz reflectante se traduce directamente en un pico en el espectro de frecuencias obtenido por FFT (8192 puntos).
 
-1. **Calibración sobre metales (problema inverso):** a partir de 17 placas metálicas de espesor conocido ($1.0\text{ mm}$ a $10.0\text{ mm}$) barridas en mapas de $41 \times 41$ píxeles (28 577 observaciones de $f_1$), se modela en `PyMC` la relación física $\mu_{f_1} = \frac{2m(d_{\text{pixel}} - e)}{c}$ incorporando incertidumbre espectral modulada por el ancho y la prominencia de cada pico ($\sigma_{f_1} = K \cdot \frac{\text{ancho}}{\text{prominencia}}$) y errores de posicionamiento por píxel $\varepsilon_d \sim \mathcal{N}(0, 1)$ ($d_{\text{pixel}} = d + 0.001\,\varepsilon_d$).
+1. **Calibración sobre metales (problema inverso):** a partir de 17 placas metálicas de espesor conocido ($1.0\text{ mm}$ a $10.0\text{ mm}$) barridas en mapas de $41 \times 41$ píxeles (28 577 observaciones de $f_1$), se modela en `PyMC` la relación física $\mu_{f_1} = \frac{2m(d_{\text{pixel}} - e)}{c}$ incorporando incertidumbre espectral modulada por el ancho y la prominencia de cada pico ($\sigma_{f_1} = K \cdot \frac{\text{ancho}}{\text{prominencia}}$) y errores de posicionamiento por píxel $\varepsilon_d \sim \mathcal{N}(0, 1)$ ($d_{\text{pixel}} = d + 0.001\ . \varepsilon_d$).
 2. **Marginalización analítica y NUTS:** para evitar muestrear un espacio de ~1684 dimensiones con alta correlación, se integra analíticamente la variable latente $\varepsilon_d$ en forma cerrada dentro de la log-verosimilitud marginal (`pm.Potential`), reduciendo la inferencia MCMC a únicamente $(m, d, K)$. El muestreo con **NUTS** (backend `numpyro`, 4 cadenas, `target_accept=0.95`) alcanza convergencia sin divergencias ($\text{ESS}_{\text{bulk}} \ge 1000$ y $\hat{R} \le 1.01$), permitiendo luego reconstruir analíticamente la posterior gaussiana de $\varepsilon_d$ por píxel y validar el modelo directo mediante muestreo predictivo.
 3. **Estimación sobre cristal:** aplicando las muestras a posteriori calibradas de $(m, d)$ a una medición de $121 \times 121$ píxeles que exhibe dos picos espectrales ($f_1$ en la cara frontal y $f_2$ tras atravesar el material a velocidad $c/n$), se infieren los mapas espaciales de espesor ($e = 12.7039 \pm 0.0901\text{ mm}$) e índice de refracción ($n = 1.9596 \pm 0.0196$).
 
@@ -55,7 +55,7 @@ El [TP11](./TP11%20-%20PYMC) aborda un problema inverso físico completo utiliza
 1. Clonar el repositorio y ubicarse en la raíz del proyecto:
 
 ```bash
-git clone <url-del-repositorio>
+git clone [https://github.com/Nicohn12/taller-procesamiento-senales-fiuba.git](https://github.com/Nicohn12/taller-procesamiento-senales-fiuba.git)
 cd taller-procesamiento-senales-fiuba
 ```
 
