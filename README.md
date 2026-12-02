@@ -51,7 +51,6 @@ El [TP11](./TP11%20-%20PYMC) aborda un problema inverso físico completo utiliza
 ---
 
 ## Instalación
-
 1. Clonar el repositorio y ubicarse en la raíz del proyecto:
 
 ```bash
