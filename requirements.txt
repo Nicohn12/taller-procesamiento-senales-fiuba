@@ -1,0 +1,24 @@
+# Núcleo científico y visualización
+numpy
+pandas
+scipy
+matplotlib
+seaborn
+ipython
+
+# Machine Learning y optimización
+scikit-learn
+qpsolvers
+quadprog
+
+# Audio, NLP y carga de datasets
+librosa
+staticvectors
+datasets
+ucimlrepo
+
+# Inferencia bayesiana
+pymc
+pytensor
+arviz
+numpyro
